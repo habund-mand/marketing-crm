@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marketing CRM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f6fa; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .navbar { background: white; border-radius: 20px; padding: 15px 25px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .nav-brand { font-size: 22px; font-weight: bold; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-links a { color: #666; text-decoration: none; padding: 8px 15px; border-radius: 8px; }
+        .nav-links a.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .nav-links a:hover { background: #f0f0f0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; border-radius: 15px; padding: 20px; text-align: center; }
+        .stat-number { font-size: 28px; font-weight: bold; color: #333; }
+        .stat-label { color: #666; font-size: 13px; }
+        .card { background: white; border-radius: 15px; padding: 20px; margin-top: 20px; }
+        .card h2 { color: #333; margin-bottom: 15px; }
+        .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .quick-actions button { padding: 10px 20px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; background: #f0f0f0; }
+        .quick-actions button:hover { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">🚀 Marketing CRM</div>
+            <div class="nav-links">
+                <a href="/" class="active">📊 Dashboard</a>
+                <a href="/crm">👥 CRM</a>
+                <a href="/email-list">📧 Email List</a>
+                <a href="/content-finder">🔍 Find Content</a>
+                <a href="/conversations">💬 Chat</a>
+                <a href="/settings">⚙️ Settings</a>
+            </div>
+        </nav>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalContacts">0</div>
+                <div class="stat-label">👥 Contacts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalContent">0</div>
+                <div class="stat-label">📄 Content</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalConversations">0</div>
+                <div class="stat-label">💬 Chats</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Quick Actions</h2>
+            <div class="quick-actions">
+                <button onclick="location.href='/crm'">👥 Add Contact</button>
+                <button onclick="location.href='/content-finder'">🔍 Find Content</button>
+                <button onclick="location.href='/conversations'">💬 Start Chat</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌐 Your System is Online!</h2>
+            <p>Access from anywhere at: <strong>https://your-app.onrender.com</strong></p>
+        </div>
+    </div>
+
+    <script>
+        async function loadStats() {
+            try {
+                const contacts = await fetch('/api/contacts');
+                const cData = await contacts.json();
+                document.getElementById('totalContacts').textContent = cData.contacts?.length || 0;
+
+                const content = await fetch('/api/content');
+                const contentData = await content.json();
+                document.getElementById('totalContent').textContent = contentData.content?.length || 0;
+
+                const conv = await fetch('/api/conversations');
+                const convData = await conv.json();
+                document.getElementById('totalConversations').textContent = convData.conversations?.length || 0;
+            } catch(e) { console.error(e); }
+        }
+        loadStats();
+    </script>
+</body>
+</html>
